@@ -5,7 +5,7 @@ API Django 6 + DRF + JWT para o site Geovane Ink. Banco PostgreSQL via Supabase 
 ## Requisitos
 
 - Python 3.12+
-- Conta Supabase (produção)
+- Projeto Supabase **próprio** (não reutilizar o banco do InkNotes)
 
 ## Instalação
 
@@ -15,28 +15,42 @@ python -m venv venv
 pip install -r requirements.txt
 copy .env.example .env
 python manage.py migrate
+python manage.py createsuperuser
 python manage.py runserver 8000
 ```
 
 Health check: `http://localhost:8000/api/v1/health/`
+
+Área admin no front: `/login` (utilizador `is_staff`).
 
 ## Endpoints
 
 | Método | Rota | Auth |
 |---|---|---|
 | GET | `/api/v1/health/` | público |
-| POST | `/api/v1/auth/register/` | público |
+| GET | `/api/v1/contact/` | público |
+| GET | `/api/v1/gallery/?kind=portfolio\|flash` | público |
+| POST | `/api/v1/gallery/` | staff (multipart) |
+| DELETE | `/api/v1/gallery/<id>/` | staff |
+| POST | `/api/v1/quotes/` | público |
+| GET | `/api/v1/admin/quotes/` | staff |
+| POST | `/api/v1/admin/quotes/<id>/reply/` | staff |
 | POST | `/api/v1/auth/token/` | público (`email`, `password`) |
-| POST | `/api/v1/auth/token/refresh/` | público |
-| GET | `/api/v1/auth/me/` | `Authorization: Bearer` |
+| GET | `/api/v1/auth/me/` | Bearer |
+
+## Orçamentos
+
+Pedidos vão para `CONTACT_EMAIL` (Resend) e abrem WhatsApp `WHATSAPP_E164` (`353838613064`).
 
 ## Supabase
 
-1. Crie um projeto no [Supabase](https://supabase.com).
-2. Copie a connection string **Session pooler** para `DATABASE_URL`.
-3. (Opcional) Preencha `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` para storage remoto; senão os uploads ficam em `media/`.
-4. Rode `python manage.py migrate`.
+1. No projeto Geovane Ink: Settings → Database → **Session pooler** → `DATABASE_URL`
+2. Settings → API → `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`
+3. `python manage.py migrate`
+4. `python manage.py setup_supabase_storage`
 
-## CORS / Vercel
+Uploads usam o bucket `media`. Sem as chaves, o ficheiro fica em `media/` local.
 
-`CORS_ALLOWED_ORIGINS` aceita o domínio do front. Origens `*.vercel.app` já estão liberadas por regex.
+## E-mail (Resend)
+
+No modo teste, o Resend só envia para o e-mail da conta. Para entregar em `contato.geovaneink@gmail.com`, verifique um domínio em resend.com/domains e altere `DEFAULT_FROM_EMAIL`.
