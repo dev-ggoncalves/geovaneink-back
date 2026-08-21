@@ -1,7 +1,3 @@
-databases:
-  - name: geovaneink-db
-    plan: free
-
 services:
   - type: web
     name: geovaneink-back
@@ -12,17 +8,31 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.10"
-      - key: DATABASE_URL
-        fromDatabase:
-          name: geovaneink-db
-          property: connectionString
-      - key: SECRET_KEY
-        generateValue: true
       - key: DEBUG
         value: "False"
       - key: ALLOWED_HOSTS
         value: "*"
-      - key: CORS_ALLOWED_ORIGINS
-        sync: false
       - key: FRONTEND_URL
+        value: https://www.geovanetattoo.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://www.geovanetattoo.com,https://geovanetattoo.com,https://geovaneink-front.vercel.app
+      - key: CONTACT_EMAIL
+        value: contato.geovaneink@gmail.com
+      - key: WHATSAPP_E164
+        value: "353838613064"
+      - key: INSTAGRAM_URL
+        value: https://instagram.com/geovane.ink
+      - key: SUPABASE_STORAGE_BUCKET
+        value: media
+      - key: DEFAULT_FROM_EMAIL
+        value: Geovane Ink <onboarding@resend.dev>
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: RESEND_API_KEY
         sync: false

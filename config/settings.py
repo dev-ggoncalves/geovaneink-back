@@ -79,7 +79,7 @@ else:
     }
 
 LANGUAGE_CODE = "pt-br"
-TIME_ZONE = "America/Sao_Paulo"
+TIME_ZONE = "Europe/Dublin"
 USE_I18N = True
 USE_TZ = True
 
@@ -145,6 +145,9 @@ AUTH_PASSWORD_VALIDATORS = [
 
 _cors_defaults = [
     "http://localhost:3000",
+    "https://www.geovanetattoo.com",
+    "https://geovanetattoo.com",
+    "https://geovaneink-front.vercel.app",
 ]
 _env_origins = [
     origin.strip()
@@ -160,6 +163,12 @@ CORS_ALLOW_HEADERS = (*default_headers,)
 CSRF_TRUSTED_ORIGINS = list(CORS_ALLOWED_ORIGINS)
 
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000")
+CONTACT_EMAIL = os.getenv("CONTACT_EMAIL", "contato.geovaneink@gmail.com")
+WHATSAPP_E164 = os.getenv("WHATSAPP_E164", "353838613064")
+INSTAGRAM_URL = os.getenv("INSTAGRAM_URL", "https://instagram.com/geovane.ink")
+RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Geovane Ink <onboarding@resend.dev>")
+QUOTE_IMAGE_MAX_BYTES = 10 * 1024 * 1024
 
 if os.getenv("DATABASE_URL"):
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
