@@ -1,0 +1,11 @@
+# Pin <6.1 until DRF 3.18 (cc_delim_re removed in Django 6.1)
+django>=6.0,<6.1
+djangorestframework>=3.17,<4.0
+djangorestframework-simplejwt>=5.3,<6.0
+django-cors-headers>=4.9,<5.0
+psycopg2-binary>=2.9,<3.0
+python-dotenv>=1.2,<2.0
+dj-database-url>=3.1,<4.0
+gunicorn>=26.0,<27.0
+whitenoise>=6.12,<7.0
+supabase>=2.0,<3.0
