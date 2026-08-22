@@ -18,10 +18,10 @@ def _absolute_url(request, url: str) -> str:
 def validate_uploaded_image(value):
     ext = os.path.splitext(value.name)[1].lower()
     if ext not in ALLOWED_IMAGE_EXTS:
-        raise serializers.ValidationError("Use PNG, JPG, GIF ou WebP.")
+        raise serializers.ValidationError("Use PNG, JPG, GIF, or WebP.")
     max_bytes = getattr(settings, "QUOTE_IMAGE_MAX_BYTES", 10 * 1024 * 1024)
     if value.size and value.size > max_bytes:
-        raise serializers.ValidationError("A imagem deve ter no máximo 10 MB.")
+        raise serializers.ValidationError("The image must be 10 MB or smaller.")
     return value
 
 
@@ -72,13 +72,13 @@ class QuoteCreateSerializer(serializers.ModelSerializer):
     def validate_name(self, value):
         value = (value or "").strip()
         if len(value) < 2:
-            raise serializers.ValidationError("Informe o seu nome.")
+            raise serializers.ValidationError("Please enter your name.")
         return value
 
     def validate_message(self, value):
         value = (value or "").strip()
         if len(value) < 10:
-            raise serializers.ValidationError("Descreva o orçamento com um pouco mais de detalhe.")
+            raise serializers.ValidationError("Please describe the tattoo in a bit more detail.")
         return value
 
     def validate_image(self, value):
