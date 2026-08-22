@@ -141,6 +141,18 @@ class StudioTests(TestCase):
         quote = QuoteRequest.objects.get()
         self.assertTrue(quote.image)
 
+    def test_quote_create_without_trailing_slash(self):
+        response = self.client.post(
+            "/api/v1/quotes",
+            {
+                "name": "Maria",
+                "email": "maria@example.com",
+                "message": "Quero um orçamento para um blackwork no braço.",
+            },
+            format="json",
+        )
+        self.assertEqual(response.status_code, 201)
+
     def test_quote_list_requires_staff(self):
         response = self.client.get("/api/v1/admin/quotes/")
         self.assertEqual(response.status_code, 401)

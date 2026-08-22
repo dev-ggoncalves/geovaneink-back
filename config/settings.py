@@ -11,12 +11,28 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-change-in-production")
-DEBUG = os.getenv("DEBUG", "True").lower() in ("true", "1", "yes")
+DEBUG = os.getenv("DEBUG", "False" if os.getenv("DATABASE_URL") else "True").lower() in (
+    "true",
+    "1",
+    "yes",
+)
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
     if host.strip()
 ]
+if "*" not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS = list(
+        dict.fromkeys(
+            ALLOWED_HOSTS
+            + [
+                ".up.railway.app",
+                ".onrender.com",
+                "www.geovanetattoo.com",
+                "geovanetattoo.com",
+            ]
+        )
+    )
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -34,6 +50,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
+    "api.middleware.ApiTrailingSlashMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -174,6 +191,11 @@ if os.getenv("DATABASE_URL"):
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     CSRF_TRUSTED_ORIGINS = list(
         dict.fromkeys(
-            CSRF_TRUSTED_ORIGINS + ["https://*.onrender.com", "https://*.vercel.app"]
+            CSRF_TRUSTED_ORIGINS
+            + [
+                "https://*.onrender.com",
+                "https://*.up.railway.app",
+                "https://*.vercel.app",
+            ]
         )
     )
