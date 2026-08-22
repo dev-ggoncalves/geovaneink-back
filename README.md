@@ -5,7 +5,7 @@ API Django 6 + DRF + JWT para o site Geovane Ink. Banco PostgreSQL via Supabase 
 ## Requisitos
 
 - Python 3.12+
-- Projeto Supabase **próprio** (não reutilizar o banco do InkNotes)
+- Projeto Supabase do Geovane Ink
 
 ## Instalação
 
@@ -20,6 +20,12 @@ python manage.py runserver 8000
 ```
 
 Health check: `http://localhost:8000/api/v1/health/`
+
+## Produção
+
+A API pública atual é `https://web-production-c07ea.up.railway.app`. No Vercel do front, `API_PROXY_URL` deve apontar para essa origem (o Next reescreve `/api` e `/media`).
+
+Variáveis no host da API (nunca commitar): `SECRET_KEY`, `DATABASE_URL`, `SUPABASE_*`, `RESEND_API_KEY`, `DEBUG=False`, `ALLOWED_HOSTS=*`, `FRONTEND_URL=https://www.geovanetattoo.com`.
 
 Área admin no front: `/login` (utilizador `is_staff`).
 
