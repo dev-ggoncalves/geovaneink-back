@@ -58,7 +58,7 @@ class GalleryDetailView(APIView):
         try:
             item = GalleryImage.objects.get(pk=pk)
         except GalleryImage.DoesNotExist:
-            return Response({"detail": "Imagem não encontrada."}, status=status.HTTP_404_NOT_FOUND)
+            return Response({"detail": "Image not found."}, status=status.HTTP_404_NOT_FOUND)
         if item.image:
             item.image.delete(save=False)
         item.delete()
@@ -101,7 +101,7 @@ class QuoteReplyView(APIView):
         try:
             quote = QuoteRequest.objects.get(pk=pk)
         except QuoteRequest.DoesNotExist:
-            return Response({"detail": "Orçamento não encontrado."}, status=status.HTTP_404_NOT_FOUND)
+            return Response({"detail": "Quote not found."}, status=status.HTTP_404_NOT_FOUND)
         serializer = QuoteReplySerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         quote.reply_text = serializer.validated_data["reply_text"].strip()
